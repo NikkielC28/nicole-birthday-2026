@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffb6d9,#ffd6eb,#fff0f8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+.card{
+    background:rgba(255,255,255,0.85);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+    max-width:700px;
+}
+h1{
+    color:#ff4fa3;
+    font-size:3em;
+}
+p{
+    color:#555;
+    font-size:1.4em;
+}
+.heart{
+    font-size:3em;
+    animation:pulse 1.2s infinite;
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="card">
+    <div class="heart">💖</div>
+    <h1>Happy Birthday My Love</h1>
+    <p>Have a great day. I love you.</p>
+    <p>🌸 You make every day brighter and every moment sweeter. 🌸</p>
+</div>
+
+<script>
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const pieces=[];
+for(let i=0;i<250;i++){
+  pieces.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height-canvas.height,
+    r:Math.random()*8+4,
+    d:Math.random()*250,
+    color:["#ff69b4","#ff1493","#ffc0cb","#ffffff","#ff85c1"][Math.floor(Math.random()*5)]
+  });
+}
+
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ pieces.forEach(p=>{
+   ctx.fillStyle=p.color;
+   ctx.fillRect(p.x,p.y,p.r,p.r);
+ });
+ update();
+ requestAnimationFrame(draw);
+}
+let angle=0;
+function update(){
+ angle+=0.01;
+ pieces.forEach((p,i)=>{
+   p.y += (Math.cos(angle+p.d)+3+p.r/2)/2;
+   p.x += Math.sin(angle);
+   if(p.y>canvas.height){
+      pieces[i].y=-10;
+   }
+ });
+}
+draw();
+</script>
+</body>
+</html>
